@@ -1,0 +1,95 @@
+DEVICE: cpu
+CHECKPOINTS:
+  DETECTOR: checkpoints/detector.pt
+  ORGAN: checkpoints/organ.pth
+INPUT:
+  ROOT: data/images
+  LIST: data/test_scans.txt
+  SCANS: []
+OUTPUT_DIR: outputs/run
+INFERENCE:
+  BATCH_SIZE: 8
+  CPU_THREADS: 2
+  SEED: 8971
+  VISUALIZE: false
+DATA:
+  CATEGORIES:
+  - BG
+  - C1
+  - C2
+  - C3
+  - C4
+  - C5
+  - C6
+  - C7
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T6
+  - T7
+  - T8
+  - T9
+  - T10
+  - T11
+  - T12
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  - S1
+  - T13
+  KPT_SHAPE:
+  - 6
+  - 2
+  L6T13: DEFAULT
+DETECTOR:
+  IMGSZ: 640
+  CONF: 0.1
+  IOU: 0.3
+  AGNOSTIC_NMS: false
+  MAX_DET: 100
+REFINE_CFG:
+  ASSIGNMENT_PRIOR_LAYER_WEIGHTS:
+  - 0.0
+  - 0.0
+  - 0.0
+  COST_THRESHOLD: 0.75
+  DILATION_SCALES:
+  - 1
+  - 2
+  - 3
+  DOMINANT_FACTOR_PROJECTION: mlp
+  EDGE_DIRECTION: receiver
+  MESSAGE_MODE: shared_dominant_factor
+  NODE_INIT_MODE: sincos_pe
+  NUM_LAYERS: 3
+  PRIOR_GUIDED_PROXY_INIT: true
+  PROXY_ALPHA_THRESHOLD: 0.0
+  PROXY_ASSIGNMENT_SOURCE: shared_kasew
+  PROXY_CLASS_PRIOR_WEIGHT: 0.1
+  PROXY_COORDINATE_UPDATE_MODE: auto
+  PROXY_FEATURE_INIT: evidence_fallback_pooled
+  PROXY_INIT_MODE: class_aligned
+  PROXY_KEEP_BG: false
+  PROXY_LABEL_PRIOR_WEIGHT: 0.0
+  PROXY_OUTPUT_MODE: proxy_object_hard_threshold
+  PROXY_POSITION_PRIOR_TEMPERATURE: 1.0
+  PROXY_POSITION_PRIOR_WEIGHT: 0.1
+  PROXY_SCORE_WITH_ALPHA: false
+  SCORE_THRESHOLD: 0.75
+  SEMANTIC_FEATURE_DIM: 256
+  SEPARATE_EDGE_TYPE_NORMALIZATION: false
+  SHARE_DOMINANT_FACTOR: false
+  SPLINE_ORDER: 4
+  STRUCTURE_EVOLUTION_MODE: soft_class_aligned
+  PROXY_COMMUNICATION_TOP_K: 3
+EVALUATION:
+  ANNOTATIONS: data/annots
+EVAL:
+  PATIENT_AGGREGATION_MODE: containment
+  PREDICTION_GEOMETRY_MODE: convex_hull
+  SDA_LE_THRESHOLD: 6.0

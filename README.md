@@ -1,0 +1,67 @@
+# ORGAN
+
+ORGAN identifies and localizes vertebrae using a YOLOv8 pose detector and a KAN-based graph network. This repository provides pretrained inference and evaluation code.
+
+## Environment Setup
+
+Tested with Python 3.10, PyTorch 2.9.1 and torchvision 0.24.1 (CUDA 12.8). CPU inference is also supported.
+
+```bash
+conda create -n organ python=3.10
+conda activate organ
+pip install -r requirements.txt
+```
+
+The customized detector implementation is included in `lib/`.
+
+## Data and Model Preparation
+
+Place the paired checkpoints and the 42-case [MRSpineSeg](https://github.com/pangshumao/SpineParseNet) test subset in the following structure:
+
+```text
+checkpoints/
+  detector.pt
+  organ.pth
+data/
+  images/
+    Case6.nii.gz
+    ...
+  annots/
+    Case6.json
+    ...
+  test_scans.txt
+```
+
+`test_scans.txt` contains one image filename per line. Use the matching annotation JSON files from the test-data package for evaluation. Checkpoints and test data are distributed separately from the source code.
+
+## Configuration
+
+The default settings in `configs/organ.yaml` are ready to run with the directory layout above. Set `DEVICE` to `cpu` or `cuda:0`, and adjust input and output paths if needed.
+
+## Evaluation
+
+Run from the project root:
+
+```bash
+python test.py --config configs/organ.yaml
+```
+
+SDA, IDR and LE, along with predictions and evaluation summaries, are saved under `OUTPUT_DIR` (default: `outputs/run/`).
+
+## Inference
+
+For scans without annotations:
+
+```bash
+python inference.py --config configs/organ.yaml
+```
+
+Predictions are saved to `predictions.json` and `vertebrae.json`. Set `INFERENCE.VISUALIZE: true` to save prediction overlays.
+
+## Citation
+
+Publication and BibTeX information will be added when finalized.
+
+## Acknowledgements
+
+This project uses code from Ultralytics YOLO and efficient-kan. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for acknowledgements and component licenses.

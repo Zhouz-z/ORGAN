@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+outputs/*
+!outputs/.gitkeep
+checkpoints/*
+data/*
+!data/test_scans.txt
+*.pt
+*.pth
+*.ckpt
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+.DS_Store
