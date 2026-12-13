@@ -16,7 +16,19 @@ The customized detector implementation is included in `lib/`.
 
 ## Data and Model Preparation
 
-Place the paired checkpoints and the 42-case [MRSpineSeg](https://github.com/pangshumao/SpineParseNet) test subset in the following structure:
+Download the following release assets:
+
+- [Pretrained weights (ORGAN_checkpoints.zip)](https://github.com/Zhouz-z/ORGAN/releases/download/v1.0.0/ORGAN_checkpoints.zip)
+- [42-case MRSpineSeg test subset (ORGAN_test.zip)](https://github.com/Zhouz-z/ORGAN/releases/download/v1.0.0/ORGAN_test.zip)
+
+Save both ZIP files in the project root (the directory containing `README.md` and `test.py`), then extract them there:
+
+```bash
+unzip ORGAN_checkpoints.zip -d .
+unzip ORGAN_test.zip -d .
+```
+
+The archives already contain the `checkpoints/` and `data/` directories. The resulting structure should be:
 
 ```text
 checkpoints/
@@ -32,7 +44,7 @@ data/
   test_scans.txt
 ```
 
-`test_scans.txt` contains one image filename per line. Use the matching annotation JSON files from the test-data package for evaluation. Checkpoints and test data are distributed separately from the source code.
+`test_scans.txt` contains one image filename per line. Use the matching annotation JSON files from the test-data package for evaluation. The test subset is from [MRSpineSeg](https://github.com/pangshumao/SpineParseNet).
 
 ## Configuration
 
